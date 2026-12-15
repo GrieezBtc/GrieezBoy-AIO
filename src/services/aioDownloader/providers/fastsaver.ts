@@ -79,6 +79,14 @@ export async function resolveFastSaver(
         `[fastsaver] ${platform} http=${response.status} -> ${code} url=${url.slice(0, 220)} body=${hint.slice(0, 300)}`,
       );
 
+      // The provider reached its own error: it could not retrieve the media from the platform.
+      if (/fetch\.failed/i.test(hint)) {
+        return downloadError(
+          "PRIVATE_CONTENT",
+          "The provider couldn't fetch this video. It may be private or friends-only, or the platform is blocking the request. Try a public video, or try again later.",
+        );
+      }
+
       return downloadError(code);
     }
 
