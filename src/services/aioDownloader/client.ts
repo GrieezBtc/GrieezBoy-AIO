@@ -1,6 +1,7 @@
 import { downloadError } from "./errors";
 import { resolveFastSaver } from "./providers/fastsaver";
 import { resolveSaveApi } from "./providers/saveapi";
+import { isFacebookShareLink, resolveFacebookShare } from "./facebookShare";
 import { cleanShareUrl, detectPlatform, parseHttpUrl } from "./platforms";
 import type { AioResponse, SupportedPlatform } from "./types";
 
@@ -43,7 +44,11 @@ export async function resolveDownload({
   }
 
   const detected = platform ?? detectPlatform(parsed.toString());
-  const target = cleanShareUrl(parsed, detected ?? null).toString();
+  const resolved =
+    detected === "facebook" && isFacebookShareLink(parsed)
+      ? await resolveFacebookShare(parsed)
+      : parsed;
+  const target = cleanShareUrl(resolved, detected ?? null).toString();
 
   if (!detected) {
     return downloadError("UNSUPPORTED_PLATFORM");

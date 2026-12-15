@@ -8,7 +8,8 @@ type ErrorSpec = { message: string; retryable: boolean };
  */
 export const ERROR_CATALOG: Record<DownloadErrorCode, ErrorSpec> = {
   INVALID_URL: {
-    message: "The URL doesn't appear to belong to a supported platform.",
+    message:
+      "That link couldn't be read. Open it in your browser, copy the full address from the address bar, and try again.",
     retryable: false,
   },
   UNSUPPORTED_PLATFORM: {

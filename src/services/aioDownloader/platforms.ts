@@ -197,6 +197,8 @@ export function isSafeMediaUrl(value: unknown): value is string {
   }
 }
 
+const FACEBOOK_TRACKING_PARAMS = ["mibextid", "rdid", "share_url", "fbclid", "ref", "sfnsn"];
+
 const SNAPCHAT_TRACKING_PARAMS = [
   "sender_web_id",
   "device_type",
@@ -213,6 +215,15 @@ const SNAPCHAT_TRACKING_PARAMS = [
  * providers can reject. Drop only those; the path identifies the content.
  */
 export function cleanShareUrl(url: URL, platform: SupportedPlatform | null): URL {
+  if (platform === "facebook") {
+    const cleaned = new URL(url.toString());
+    for (const key of [...cleaned.searchParams.keys()]) {
+      if (FACEBOOK_TRACKING_PARAMS.includes(key) || key.startsWith("__")) {
+        cleaned.searchParams.delete(key);
+      }
+    }
+    return cleaned;
+  }
   if (platform !== "snapchat") return url;
   const cleaned = new URL(url.toString());
   for (const key of SNAPCHAT_TRACKING_PARAMS) cleaned.searchParams.delete(key);

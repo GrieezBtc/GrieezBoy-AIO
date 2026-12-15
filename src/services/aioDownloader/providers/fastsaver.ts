@@ -74,6 +74,11 @@ export async function resolveFastSaver(
           ? codeFromHttpStatus(response.status)
           : textCode;
 
+      // Shows the real reason in the Vercel logs (never shown to visitors).
+      console.error(
+        `[fastsaver] ${platform} http=${response.status} -> ${code} url=${url.slice(0, 220)} body=${hint.slice(0, 300)}`,
+      );
+
       return downloadError(code);
     }
 
@@ -85,7 +90,13 @@ export async function resolveFastSaver(
       return resolveYoutube(body as FastSaverBody, url, signal);
     }
 
-    return normalizeAioResponse(body, { url: targetUrl, platform });
+    const normalized = normalizeAioResponse(body, { url: targetUrl, platform });
+    if (!normalized.success) {
+      console.error(
+        `[fastsaver] ${platform} ok-response -> ${normalized.error.code} url=${url.slice(0, 220)} body=${JSON.stringify(body).slice(0, 300)}`,
+      );
+    }
+    return normalized;
   } catch (error) {
     const name = (error as { name?: string } | null)?.name;
 
