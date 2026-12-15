@@ -1,6 +1,10 @@
 import { downloadError } from "./errors";
 import { resolveFastSaver } from "./providers/fastsaver";
 import { resolveSaveApi } from "./providers/saveapi";
+import {
+  isScrapeCreatorsConfigured,
+  resolveScrapeCreators,
+} from "./providers/scrapecreators";
 import { isFacebookShareLink, resolveFacebookShare } from "./facebookShare";
 import { cleanShareUrl, detectPlatform, parseHttpUrl } from "./platforms";
 import type { AioResponse, SupportedPlatform } from "./types";
@@ -55,7 +59,21 @@ export async function resolveDownload({
   }
 
   if (FASTSAVER_PLATFORMS.includes(detected)) {
-    return resolveFastSaver(target, detected, signal);
+    const primary = await resolveFastSaver(target, detected, signal);
+
+    // Facebook fallback: if FastSaver can't get it, try Scrape Creators (when a key is set).
+    if (
+      detected === "facebook" &&
+      !primary.success &&
+      isScrapeCreatorsConfigured() &&
+      primary.error.code !== "TIMEOUT"
+    ) {
+      const backup = await resolveScrapeCreators(target, detected, signal);
+      if (backup.success) return backup;
+      // Both failed: the first provider's message is the more accurate one.
+    }
+
+    return primary;
   }
 
   if (SAVEAPI_PLATFORMS.includes(detected)) {
