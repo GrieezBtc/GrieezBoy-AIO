@@ -52,7 +52,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-[var(--panel)] shadow-[var(--glass-edge)] backdrop-blur-2xl backdrop-saturate-150">
+      <header className="sticky top-0 z-50 pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] border-b border-line bg-[var(--panel)] shadow-[var(--glass-edge)] backdrop-blur-2xl backdrop-saturate-150">
         <div className="mx-auto flex h-14 w-full min-w-0 max-w-[1400px] items-center justify-between gap-2 px-3 sm:h-16 sm:px-5 lg:px-8">
           <div className="flex min-w-0 items-center gap-2">
             <button
@@ -112,7 +112,7 @@ export function Navbar() {
       {/* mobile bottom navigation */}
       <nav
         aria-label="Primary mobile"
-        className="fixed inset-x-0 bottom-0 z-[100] w-full rounded-t-3xl border-t border-line bg-[var(--panel)] shadow-[var(--glass-edge)] pb-[env(safe-area-inset-bottom)] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
+        className="fixed inset-x-0 bottom-0 z-[100] w-full rounded-t-3xl border-t border-line bg-[var(--panel)] shadow-[var(--glass-edge)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
       >
         <ul className="mx-auto grid w-full max-w-lg grid-cols-4">
           {NAV.map((item) => {

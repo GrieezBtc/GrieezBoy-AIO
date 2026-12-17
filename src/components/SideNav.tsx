@@ -126,7 +126,7 @@ export function SideNav({ open, onClose }: { open: boolean; onClose: () => void 
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className="drawer-in panel absolute inset-y-0 left-0 flex w-[min(86vw,340px)] flex-col overflow-y-auto p-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]"
+        className="drawer-in panel absolute inset-y-0 left-0 flex w-[min(86vw,340px)] flex-col overflow-y-auto p-4 pt-[calc(env(safe-area-inset-top)+1rem)] pb-[calc(env(safe-area-inset-bottom)+1rem)]"
         style={{ borderRadius: "0 28px 28px 0" }}
       >
         <div className="flex items-center justify-between">
